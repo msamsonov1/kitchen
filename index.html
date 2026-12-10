@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montgomery County, MD Commissary Kitchens Directory</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm shadow-sm">
+                            MC
+                        </span>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                            Montgomery County, MD Commissary Kitchens
+                        </h1>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Directory of 10 active shared-use &amp; commercial kitchens with Point of Contact (POC) details and directory ratings.
+                    </p>
+                </div>
+
+                <!-- Filter & Search Controls -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <!-- Search Input -->
+                    <div class="relative flex-grow sm:w-64">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <svg class="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search city, kitchen, POC..."
+                            class="block w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition"
+                        >
+                    </div>
+
+                    <!-- Rating Filter Buttons -->
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group">
+                        <button
+                            type="button"
+                            id="filterAllBtn"
+                            onclick="setFilter('all')"
+                            class="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer"
+                        >
+                            All 10 Kitchens
+                        </button>
+                        <button
+                            type="button"
+                            id="filterFiveStarBtn"
+                            onclick="setFilter('5star')"
+                            class="px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1 cursor-pointer"
+                        >
+                            <span class="text-amber-500">★</span> 5.0 Rated Only (1)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Transparency Banner regarding 5-Star Filter -->
+        <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+            <div class="flex-shrink-0 w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mt-0.5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+            </div>
+            <div class="text-sm text-amber-900">
+                <p class="font-semibold">5.0-Star Rating Availability Note</p>
+                <p class="text-amber-800/90 mt-0.5 leading-relaxed">
+                    Only <strong>1</strong> commissary kitchen in Montgomery County, MD currently holds a verified <strong>5.0-star</strong> rating on major shared-kitchen and review directories (<strong>Farmland Commercial Kitchen</strong>). The remaining 9 active shared/commercial kitchens in the county are included below to complete the 10-kitchen directory. Use the toggle above to filter strictly to 5.0-star facilities.
+                </p>
+            </div>
+        </div>
+
+        <!-- Results Counter -->
+        <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
+            <span id="resultsCount">Showing 10 of 10 commissary kitchens</span>
+            <span>Click any email address to copy</span>
+        </div>
+
+        <!-- Kitchen Cards Grid -->
+        <div id="kitchenGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-5">
+            <!-- Cards injected via JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center">
+            <div class="mx-auto w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900">No matching commissary kitchens</h3>
+            <p class="text-sm text-slate-500 mt-1">Try adjusting your search keywords or resetting the 5-star filter.</p>
+            <button
+                type="button"
+                onclick="resetFilters()"
+                class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 transition cursor-pointer"
+            >
+                Reset Filters
+            </button>
+        </div>
+
+        <!-- Additional Verification & Compliance Notes -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <h2 class="text-base font-bold text-slate-900 mb-3">Selection &amp; Regulatory Verification Notes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-600">
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <h3 class="font-semibold text-slate-800 mb-1">Secondary Locations</h3>
+                    <p class="leading-relaxed">
+                        <strong>Farmland Commercial Kitchen</strong> (our #1 5.0-star facility in Rockville) also operates a secondary shared facility at <em>16021 Industrial Dr, Gaithersburg, MD</em>.
+                    </p>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <h3 class="font-semibold text-slate-800 mb-1">Nearby 5-Star Alternatives</h3>
+                    <p class="leading-relaxed">
+                        If you are open to crossing into D.C. or Prince George's County, <strong>Palette Dome Cuisine</strong> in Washington, D.C. also holds a verified 5.0-star directory rating.
+                    </p>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                    <h3 class="font-semibold text-slate-800 mb-1">DHHS / MDH Licensing</h3>
+                    <p class="leading-relaxed">
+                        Before signing a commissary agreement, verify that the kitchen's Montgomery County DHHS or MDH license covers your exact production type (baking, catering, food truck, or wholesale).
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Montgomery County, Maryland Commissary &amp; Shared Kitchen Directory</p>
+            <p>Verify hours, rates, and health permits directly with each facility.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification for Clipboard Copy -->
+    <div
+        id="toast"
+        class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5"
+    >
+        <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        /**
+         * Dataset of 10 Commissary Kitchens in Montgomery County, MD
+         * Ordered by verified directory rating, starting with the sole 5.0-star facility.
+         */
+        const kitchens = [
+            {
+                rank: 1,
+                name: "Farmland Commercial Kitchen",
+                address: "11910 Parklawn Dr, Suite O, Rockville, MD 20852",
+                city: "Rockville",
+                rating: 5.0,
+                ratingLabel: "5.0 ★ (7 reviews)",
+                isFiveStar: true,
+                poc: "Jeferson Salazar Arango",
+                email: "jsalazar@farmlandcommercialkitchen.com",
+                phone: null,
+                website: "https://www.farmlandcommercialkitchen.com/",
+                websiteDisplay: "farmlandcommercialkitchen.com"
+            },
+            {
+                rank: 2,
+                name: "Rita's Shared Commercial Kitchen",
+                address: "2341 Distribution Cir, Silver Spring, MD 20910",
+                city: "Silver Spring",
+                rating: 4.3,
+                ratingLabel: "4.3 ★ (6 reviews)",
+                isFiveStar: false,
+                poc: "Rhita (Owner / Manager)",
+                email: null,
+                emailNote: "Inquiry via directory form",
+                phone: null,
+                website: "https://sharedkitchenlocator.com/commercial-kitchen-for-rent/baltimore/md/kitchen/ritas-shared-commercial-kitchen",
+                websiteDisplay: "Shared Kitchen Locator Listing"
+            },
+            {
+                rank: 3,
+                name: "Takoma Park Silver Spring (TPSS) Community Kitchen",
+                address: "310 Tulip Ave, Takoma Park, MD 20912",
+                city: "Takoma Park",
+                rating: 3.0,
+                ratingLabel: "3.0 ★ (1 review)",
+                isFiveStar: false,
+                poc: "Ivie Baker IV (Program Manager)",
+                email: "kitchen@crossroadscommunityfoodnetwork.org",
+                phone: null,
+                website: "https://www.crossroadscommunityfoodnetwork.org/tpssck/",
+                websiteDisplay: "crossroadscommunityfoodnetwork.org/tpssck"
+            },
+            {
+                rank: 4,
+                name: "Tag Team Kitchen",
+                address: "10453 Metropolitan Ave, Kensington, MD 20895",
+                city: "Kensington",
+                rating: null,
+                ratingLabel: "Unrated on directories",
+                isFiveStar: false,
+                poc: "Marianna P. Judy (Founder)",
+                email: "tagteamkitchen@gmail.com",
+                phone: null,
+                website: "https://www.tagteamkitchen.com/",
+                websiteDisplay: "tagteamkitchen.com"
+            },
+            {
+                rank: 5,
+                name: "Creative Cakes, Inc.",
+                address: "8814 Brookville Rd, Silver Spring, MD 20910",
+                city: "Silver Spring",
+                rating: null,
+                ratingLabel: "Unrated as commissary",
+                isFiveStar: false,
+                poc: "Randi Brecher (Owner)",
+                email: "info@creativecakes.com",
+                phone: null,
+                website: "https://www.creativecakes.com/",
+                websiteDisplay: "creativecakes.com"
+            },
+            {
+                rank: 6,
+                name: "La Panetteria Ristorante (Shared Kitchen)",
+                address: "4921 Cordell Ave, Bethesda, MD 20814",
+                city: "Bethesda",
+                rating: null,
+                ratingLabel: "Unrated as commissary",
+                isFiveStar: false,
+                poc: "General Management",
+                email: "info@lapanetteria.com",
+                phone: null,
+                website: "https://www.lapanetteria.com/",
+                websiteDisplay: "lapanetteria.com"
+            },
+            {
+                rank: 7,
+                name: "Spilled Milk Catering (Shared Space)",
+                address: "18911 Premiere Ct, Gaithersburg, MD 20879",
+                city: "Gaithersburg",
+                rating: null,
+                ratingLabel: "Unrated as commissary",
+                isFiveStar: false,
+                poc: "Events / Kitchen Team",
+                email: "info@spilledmilkcatering.com",
+                phone: null,
+                website: "https://spilledmilkcatering.com/",
+                websiteDisplay: "spilledmilkcatering.com"
+            },
+            {
+                rank: 8,
+                name: "Gaithersburg Commercial Kitchen (Papa's Food Specialties)",
+                address: "7845-D Airpark Rd, Gaithersburg, MD 20879",
+                city: "Gaithersburg",
+                rating: null,
+                ratingLabel: "Unrated on directories",
+                isFiveStar: false,
+                poc: "Sales / Facility Management",
+                email: "sales@papasfoodspecialties.com",
+                phone: null,
+                website: "https://www.papasknishes.com/",
+                websiteDisplay: "papasknishes.com"
+            },
+            {
+                rank: 9,
+                name: "River Road Unitarian Universalist Congregation (RRUUC)",
+                address: "6301 River Rd, Bethesda, MD 20817",
+                city: "Bethesda",
+                rating: null,
+                ratingLabel: "Unrated on directories",
+                isFiveStar: false,
+                poc: "Andrew Taylor / Otakara Safertal",
+                email: "office@rruuc.org",
+                phone: null,
+                website: "https://www.rruuc.org/",
+                websiteDisplay: "rruuc.org"
+            },
+            {
+                rank: 10,
+                name: "Da Capo (Montgomery County Shared Kitchen Space)",
+                address: "220 Girard St, Suite B, Gaithersburg, MD 20877",
+                city: "Gaithersburg",
+                rating: null,
+                ratingLabel: "Unrated on directories",
+                isFiveStar: false,
+                poc: "Facility Manager",
+                email: null,
+                emailNote: "Not publicly listed",
+                phone: "240-330-7004",
+                website: "https://commercialkitchens.org/ck/montgomery-county-shared-kitchen-space/",
+                websiteDisplay: "CommercialKitchens.org Listing"
+            }
+        ];
+
+        // Application State
+        let currentFilter = 'all'; // 'all' | '5star'
+        let searchQuery = '';
+
+        // DOM References
+        const kitchenGrid = document.getElementById('kitchenGrid');
+        const emptyState = document.getElementById('emptyState');
+        const resultsCount = document.getElementById('resultsCount');
+        const searchInput = document.getElementById('searchInput');
+        const filterAllBtn = document.getElementById('filterAllBtn');
+        const filterFiveStarBtn = document.getElementById('filterFiveStarBtn');
+
+        /**
+         * Copy text to clipboard using document.execCommand('copy') for reliable iFrame support
+         */
+        function copyToClipboard(text) {
+            try {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                if (successful) {
+                    showToast(`Copied: ${text}`);
+                }
+            } catch (err) {
+                console.error('Failed to copy text:', err);
+            }
+        }
+
+        /**
+         * Show temporary toast notification
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        /**
+         * Update active filter mode ('all' or '5star')
+         */
+        function setFilter(filterMode) {
+            currentFilter = filterMode;
+
+            if (filterMode === 'all') {
+                filterAllBtn.className = "px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer";
+                filterFiveStarBtn.className = "px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1 cursor-pointer";
+            } else {
+                filterFiveStarBtn.className = "px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-white text-slate-900 shadow-sm transition flex items-center gap-1 cursor-pointer";
+                filterAllBtn.className = "px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            }
+
+            renderKitchens();
+        }
+
+        /**
+         * Reset all search and filter controls
+         */
+        function resetFilters() {
+            searchQuery = '';
+            searchInput.value = '';
+            setFilter('all');
+        }
+
+        /**
+         * Render filtered kitchen cards into the grid
+         */
+        function renderKitchens() {
+            const query = searchQuery.trim().toLowerCase();
+
+            const filtered = kitchens.filter(k => {
+                if (currentFilter === '5star' && !k.isFiveStar) {
+                    return false;
+                }
+                if (!query) return true;
+
+                return (
+                    k.name.toLowerCase().includes(query) ||
+                    k.address.toLowerCase().includes(query) ||
+                    k.city.toLowerCase().includes(query) ||
+                    k.poc.toLowerCase().includes(query) ||
+                    (k.email && k.email.toLowerCase().includes(query))
+                );
+            });
+
+            resultsCount.textContent = `Showing ${filtered.length} of ${kitchens.length} commissary kitchens`;
+
+            if (filtered.length === 0) {
+                kitchenGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            kitchenGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            kitchenGrid.innerHTML = filtered.map(k => {
+                // Rating badge styling
+                let badgeHtml = '';
+                if (k.isFiveStar) {
+                    badgeHtml = `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                            <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            ${k.ratingLabel}
+                        </span>
+                    `;
+                } else if (k.rating !== null) {
+                    badgeHtml = `
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                            ${k.ratingLabel}
+                        </span>
+                    `;
+                } else {
+                    badgeHtml = `
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                            ${k.ratingLabel}
+                        </span>
+                    `;
+                }
+
+                // Email or fallback display
+                const emailSection = k.email
+                    ? `
+                        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                            <a href="mailto:${k.email}" class="text-xs sm:text-sm font-medium text-emerald-700 hover:text-emerald-800 truncate">
+                                ${k.email}
+                            </a>
+                            <button
+                                type="button"
+                                onclick="copyToClipboard('${k.email}')"
+                                title="Copy email address"
+                                class="flex-shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-2xs transition cursor-pointer"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                Copy
+                            </button>
+                        </div>
+                    `
+                    : `
+                        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-500 italic">
+                            <span>${k.emailNote}</span>
+                            ${k.phone ? `<span class="not-italic font-medium text-slate-700">Tel: ${k.phone}</span>` : ''}
+                        </div>
+                    `;
+
+                return `
+                    <article class="bg-white rounded-2xl border ${k.isFiveStar ? 'border-amber-300 ring-2 ring-amber-400/20' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <!-- Card Header: Rank + Rating Badge -->
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg ${k.isFiveStar ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-700'} text-xs font-bold">
+                                    #${k.rank}
+                                </span>
+                                ${badgeHtml}
+                            </div>
+
+                            <!-- Kitchen Name & Address -->
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                ${k.name}
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 flex items-start gap-1.5">
+                                <svg class="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>${k.address}</span>
+                            </p>
+
+                            <!-- Divider -->
+                            <hr class="my-4 border-slate-100">
+
+                            <!-- Point of Contact -->
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Point of Contact</span>
+                                    <span class="font-medium text-slate-800 text-right">${k.poc}</span>
+                                </div>
+
+                                <!-- Email Box -->
+                                <div>
+                                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Email</span>
+                                    ${emailSection}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Website Footer Action -->
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-400 truncate max-w-[60%]">${k.websiteDisplay}</span>
+                            <a
+                                href="${k.website}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-emerald-600 transition"
+                            >
+                                Visit Website
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderKitchens();
+        });
+
+        // Initial Render
+        renderKitchens();
+    </script>
+</body>
+</html>
